@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DulceFlash · fotografía de pastelerías y chocolaterías</title>
+  <meta name="description" content="Fotografía rápida para marcas dulces: redes sociales, catálogos y edición creativa."/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Paleta de Colores */
+      --sky: #858FB4;       
+      --pale: #CCD1DB;      
+      --pink: #EB7096;      
+      --blush: #EBBAC2;     
+      --yellow: #EDB240;    
+      --beige: #F5F2F0;     
+      
+      /* Utilidades */
+      --ink: #2d3038;       
+      --white: #ffffff;
+      --radius: 20px;
+      --shadow: 0 10px 30px rgba(133, 143, 180, 0.15); 
+    }
+
+    /* Configuración Global */
+    html { scroll-behavior: smooth; }
+    
+    body {
+      font-family: 'Poppins', system-ui, sans-serif; 
+      color: var(--ink); 
+      background: var(--beige); 
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1120px, 92vw); margin-inline: auto; }
+
+    /* Tipografía */
+    :is(h1,h2,h3,h4) {
+      font-family: "Abril Fatface", cursive;
+      color: var(--sky);
+      letter-spacing: 0.5px;
+      font-weight: 400; 
+    }
+    
+    h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 10px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50; 
+      backdrop-filter: saturate(180%) blur(12px); 
+      background: rgba(245, 242, 240, 0.9); 
+      border-bottom: 1px solid var(--pale);
+    }
+    .nav { display: flex; align-items: center; gap: 20px; padding: 12px 0; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-img { width: 100px; height: 100px; object-fit: contain; }
+    .brand-name { font-family: "Abril Fatface", cursive; font-size: 1.4rem; color: var(--pink); }
+    
+    .menu { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .menu a { 
+      padding: 8px 14px; border-radius: 99px; font-size: 0.9rem; font-weight: 600; 
+      transition: all .3s ease; 
+    }
+    .menu a:hover { background: var(--pale); color: var(--ink); }
+    
+    .cta {
+      background: var(--pink); color: #fff !important; 
+      box-shadow: var(--shadow);
+    }
+    .cta:hover { background: var(--sky) !important; transform: translateY(-2px); }
+    .hamb { display: none; background: none; border: none; font-size: 1.5rem; color: var(--pink); }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden; 
+      background: radial-gradient(circle at center, rgba(235,186,194,0.4), rgba(133,143,180,0.6)), url('https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?q=80&w=1974&auto=format&fit=crop'); 
+      background-size: cover; background-position: center;
+      border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
+    }
+    .hero .inner { padding: 120px 0; text-align: center; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+    .hero h1 { 
+      font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem); 
+      color: #fff; margin: 0 auto 20px; line-height: 1.1; max-width: 800px;
+    }
+    .hero p { font-size: 1.2rem; font-weight: 500; opacity: 0.95; margin-bottom: 30px; }
+    
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; 
+      border-radius: 99px; font-weight: 700; border: none; cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease; font-family: 'Poppins', sans-serif;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+    .btn.primary { background: var(--yellow); color: var(--ink); }
+
+    /* Secciones */
+    section { padding: 90px 0; }
+    .section-head { text-align: center; margin-bottom: 50px; }
+    .section-head p { color: var(--sky); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; font-size: 0.9rem; }
+
+    /* Servicios */
+    .cards { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; }
+    .card {
+      background: var(--white); border-radius: var(--radius); padding: 40px 30px;
+      box-shadow: var(--shadow); border: 2px solid transparent;
+      flex: 0 1 350px; text-align: center; position: relative; overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, var(--pink), var(--yellow));
+    }
+    .card:hover { transform: translateY(-10px); border-color: var(--pale); }
+    .card .icon { 
+      font-size: 40px; background: var(--blush); width: 80px; height: 80px; 
+      line-height: 80px; border-radius: 50%; margin: 0 auto 20px; 
+      transition: transform 0.4s ease;
+    }
+    .card:hover .icon { transform: rotate(15deg) scale(1.1); background: var(--pink); color: #fff; }
+    .card h3 { margin-bottom: 15px; color: var(--ink); }
+
+    /* Seguimiento */
+    .track-container { background: var(--white); border-radius: var(--radius); padding: 40px; box-shadow: var(--shadow); }
+    .track { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    
+    .tracker input { 
+      width: 100%; padding: 15px; border-radius: 12px; border: 2px solid var(--pale); 
+      background: var(--beige); margin-bottom: 10px; font-family: inherit;
+    }
+    .tracker input:focus { outline: none; border-color: var(--pink); }
+    .tracker button { 
+      width: 100%; background: var(--sky); color: #fff; padding: 15px; 
+      border-radius: 12px; border: none; font-weight: 700; cursor: pointer;
+    }
+    
+    .progress { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+    .step { 
+      padding: 12px 20px; background: var(--beige); border-radius: 50px; 
+      display: flex; align-items: center; gap: 10px; font-weight: 500; color: var(--sky);
+      transition: all 0.3s ease; opacity: 0.6;
+    }
+    .step.active { 
+      background: var(--pink); color: #fff; opacity: 1; transform: translateX(10px);
+      box-shadow: 0 4px 15px rgba(235, 112, 150, 0.3);
+    }
+
+    /* --- Detrás de cámaras (Diseño Masonry/Pinterest) --- */
+    .bts-masonry {
+      column-count: 3; 
+      column-gap: 24px;
+    }
+    
+    .bts-item {
+      break-inside: avoid;
+      margin-bottom: 24px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .bts-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(133, 143, 180, 0.25);
+    }
+
+    .bts-item img {
+      width: 100%;
+      height: auto; 
+      display: block;
+    }
+
+    /* Reseñas */
+    .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+    .review { 
+      background: var(--white); border: 2px solid var(--pale); padding: 30px; 
+      border-radius: var(--radius); position: relative;
+    }
+    .review::after { content: '"'; font-family: serif; font-size: 5rem; color: var(--blush); position: absolute; top: -10px; right: 20px; opacity: 0.3; }
+    .stars { color: var(--yellow); font-size: 1.2rem; margin-bottom: 10px; }
+
+    /* Portafolio */
+    .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .tile { 
+      overflow: hidden; border-radius: 18px; box-shadow: var(--shadow); 
+      width: 100%; aspect-ratio: 4 / 3; cursor: pointer; position: relative;
+    }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .tile:hover img { transform: scale(1.1); }
+    .tile::after {
+      content: ''; position: absolute; inset: 0; background: rgba(133, 143, 180, 0.2); opacity: 0; transition: opacity 0.3s ease;
+    }
+    .tile:hover::after { opacity: 1; }
+    
+    .g-col-span-6 { grid-column: span 6; }
+    .g-col-span-4 { grid-column: span 4; }
+
+    /* Contacto */
+    #contacto { background: var(--pale); border-radius: 40px 40px 0 0; margin-bottom: 0; padding-bottom: 60px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; max-width: 800px; margin: 0 auto; }
+    form textarea { grid-column: 1 / -1; }
+    input, textarea { 
+      padding: 15px; border-radius: 15px; border: none; background: var(--white); 
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05); font-family: inherit;
+    }
+    .submit { 
+      grid-column: 1 / -1; background: var(--pink); color: #fff; border: 0; 
+      padding: 15px; border-radius: 15px; font-weight: 700; cursor: pointer; font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(235, 112, 150, 0.4); transition: transform 0.2s;
+    }
+    .submit:hover { transform: translateY(-3px); }
+
+    /* Footer */
+    footer { background: var(--sky); color: var(--white); padding: 50px 0; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { margin: 0 10px; font-size: 0.9rem; opacity: 0.8; }
+    .footer-links a:hover { opacity: 1; text-decoration: underline; }
+
+    /* WhatsApp */
+    .wa { 
+      position: fixed; right: 20px; bottom: 20px; background: #25D366; color: #fff; 
+      padding: 12px; border-radius: 50%; box-shadow: var(--shadow); z-index: 60; 
+      transition: transform .2s ease; 
+    }
+    .wa:hover { transform: scale(1.15) rotate(10deg); }
+    .wa svg { width: 28px; height: 28px; }
+
+    /* Modales */
+    .modal-container { 
+      position: fixed; inset: 0; background: rgba(45, 48, 56, 0.8); backdrop-filter: blur(5px); 
+      z-index: 100; display: none; place-items: center; opacity: 0; transition: opacity 0.3s ease; 
+    }
+    .modal-container.open { display: grid; opacity: 1; }
+    .modal-content { 
+      background: var(--white); padding: 40px; border-radius: var(--radius); 
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-width: 600px; width: 90%; position: relative; 
+    }
+    .modal-close-btn { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 2rem; color: var(--pink); cursor: pointer; }
+    
+    /* Planes */
+    .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+    .plan-card { background: var(--beige); padding: 20px; border-radius: 15px; text-align: center; transition: transform 0.2s; }
+    .plan-card.featured { border: 2px solid var(--yellow); background: #fff; transform: scale(1.05); }
+    .plan-card .price { font-size: 1.6rem; font-weight: 700; color: var(--pink); margin: 10px 0; }
+    .plan-card ul { text-align: left; font-size: 0.85rem; padding-left: 20px; }
+
+    /* Animaciones */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Responsive General */
+    @media (max-width: 960px){
+      .menu { display: none; }
+      .hamb { display: block; margin-left: auto; cursor: pointer; }
+      .menu.open { 
+        position: absolute; inset: 70px 15px auto; display: flex; flex-direction: column; 
+        background: var(--white); padding: 20px; border-radius: 15px; box-shadow: var(--shadow); 
+      }
+      .track { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(6, 1fr); }
+      .g-col-span-6 { grid-column: span 6; }
+      .g-col-span-4 { grid-column: span 3; }
+      .hero h1 { font-size: 2.8rem; }
+      
+      /* Responsive para Masonry BTS */
+      .bts-masonry { column-count: 2; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .g-col-span-6, .g-col-span-4 { grid-column: span 1; }
+      form { grid-template-columns: 1fr; }
+      .bts-masonry { column-count: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="#inicio" class="brand">
+        <img src="assets/Logo-dulceflash-png.png" alt="dulceflash logo" class="logo-img" onerror="this.style.display='none'">
+        <div class="brand-name">DulceFlash</div>
+      </a>
+      <nav class="menu" id="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#seguimiento">Seguimiento</a>
+        <a href="#bts">Detrás de cámaras</a> 
+        <a href="#resenas">Reseñas</a>
+        <a href="#portafolio">Catálogo</a>
+        <a class="cta" href="#contacto">Sube tu pedido</a>
+      </nav>
+      <button class="hamb" id="hamb" aria-label="Abrir menú">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container inner">
+        <h1 class="fade-in">Fotografía rápida, campañas a tiempo</h1>
+        <p class="fade-in">Productos dulces con luz deliciosa para tus redes.</p>
+        <a href="#contacto" class="btn primary fade-in">Quiero mis fotos ahora</a>
+      </div>
+    </section>
+
+    <section id="servicios" class="container">
+      <div class="section-head">
+        <p>Lo que hacemos</p>
+        <h2>Nuestros servicios</h2>
+      </div>
+      <div class="cards">
+        <article class="card fade-in" data-service="express">
+          <div class="icon">📷</div>
+          <h3>Fotografía express</h3>
+          <p>Sesiones ágiles optimizadas para instagram y tiktok.</p>
+        </article>
+        <article class="card fade-in" data-service="edicion">
+          <div class="icon">🎨</div>
+          <h3>Edición creativa</h3>
+          <p>Corrección de color, limpieza y versiones en 24h.</p>
+        </article>
+      </div>
+      <div style="margin-top:40px; text-align: center;">
+        <button id="view-plans-btn" class="btn" style="background:var(--pink); color:#fff">Ver precios y planes</button>
+      </div>
+    </section>
+
+    <section id="seguimiento" class="container">
+      <div class="section-head">
+        <p>Estado del pedido</p>
+        <h2>Seguimiento en tiempo real</h2>
+      </div>
+      <div class="track-container fade-in">
+        <div class="track">
+          <div>
+            <div class="tracker">
+              <label for="code" style="display:block; margin-bottom:8px; font-weight:600; color:var(--sky)">Ingresa tu código:</label>
+              <input id="code" placeholder="Ej. DF-1024" aria-label="Código de pedido"/>
+              <button id="check">Consultar estado</button>
+            </div>
+            <p id="statusText" style="margin-top:15px; color:var(--ink); font-size:0.9rem;">Esperando código...</p>
+          </div>
+          <div class="progress">
+            <div class="step" data-step="1">📥 Pedido recibido</div>
+            <div class="step" data-step="2">📸 Sesión en proceso</div>
+            <div class="step" data-step="3">🎨 Edición en curso</div>
+            <div class="step" data-step="4">✅ Entrega final</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bts" class="container">
+      <div class="section-head">
+        <p>Nuestro proceso</p>
+        <h2>Detrás de cámaras</h2>
+      </div>
+      
+      <div class="bts-masonry fade-in">
+        <div class="bts-item">
+          <img src="bts/bts-1.jpeg" alt="detrás de cámaras 1" loading="lazy">
+        </div>
+        <div class="bts-item">
+          <img src="bts/bts-2.jpeg" alt="detrás de cámaras 2" loading="lazy">
+        </div>
+        <div class="bts-item">
+          <img src="bts/bts-3.jpeg" alt="detrás de cámaras 3" loading="lazy">
+        </div>
+        <div class="bts-item">
+          <img src="bts/bts-4.jpeg" alt="detrás de cámaras 4" loading="lazy">
+        </div>
+        <div class="bts-item">
+          <img src="bts/bts-5.jpeg" alt="detrás de cámaras 5" loading="lazy">
+        </div>
+        <div class="bts-item">
+          <img src="bts/bts-6.jpeg" alt="detrás de cámaras 6" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section id="resenas" class="container">
+      <div class="section-head">
+        <p>Testimonios</p>
+        <h2>Lo que dicen los clientes</h2>
+      </div>
+      <div class="reviews">
+        <div class="review fade-in">
+          <div class="stars">★★★★★</div>
+          <p>“Recibimos fotos en 24h y el feed quedó hermoso. ¡Súper recomendados!”</p>
+          <p style="color:var(--sky); font-weight:600; margin-top:10px">— Pastelería Flor de Cacao</p>
+        </div>
+        <div class="review fade-in">
+          <div class="stars">★★★★★</div>
+          <p>“Buen estilismo y edición limpia. Entregaron formatos para historias y reels.”</p>
+          <p style="color:var(--sky); font-weight:600; margin-top:10px">— Chocolatería Andina</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portafolio" class="container">
+      <div class="section-head">
+        <p>Galería reciente</p>
+        <h2>Nuestro catálogo visual</h2>
+      </div>
+      <div class="grid">
+        <figure class="tile fade-in g-col-span-6"><img src="gallery/photo1.jpeg" alt="Postre en vaso" onerror="this.src='https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=500'"/></figure>
+        <figure class="tile fade-in g-col-span-6"><img src="gallery/photo2.jpeg" alt="Fresas y chocolate" onerror="this.src='https://images.unsplash.com/photo-1606313564200-e75d5e30476d?w=500'"/></figure>
+        <figure class="tile fade-in g-col-span-4"><img src="gallery/photo3.jpeg" alt="Mousse" onerror="this.src='https://images.unsplash.com/photo-1551024601-5637d1749058?w=500'"/></figure>
+        <figure class="tile fade-in g-col-span-4"><img src="gallery/photo4.jpeg" alt="Capas de postre" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500'"/></figure>
+        <figure class="tile fade-in g-col-span-4"><img src="gallery/photo5.jpeg" alt="Brownie" onerror="this.src='https://images.unsplash.com/photo-1603532648955-039310d9ed75?w=500'"/></figure>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <div class="section-head">
+          <p>Empecemos</p>
+          <h2>Contáctanos</h2>
+          <p style="color: var(--ink); text-transform: none; font-weight: 400;">Cuéntanos tu idea o sube tu pedido.</p>
+        </div>
+        <form class="fade-in">
+          <input type="text" placeholder="Nombre de la marca" required>
+          <input type="email" placeholder="Correo electrónico" required>
+          <textarea rows="5" placeholder="Mensaje / enlace a tu carpeta con productos"></textarea>
+          <button class="submit">Enviar mensaje</button>
+        </form>
+        <div id="form-status" style="text-align: center; margin-top: 16px; font-weight: 600; color: var(--pink);"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="service-modal" class="modal-container">
+    <div class="modal-content">
+      <button id="modal-close" class="modal-close-btn">&times;</button>
+      <h3 id="modal-title"></h3>
+      <p id="modal-description"></p>
+    </div>
+  </div>
+
+  <div id="plans-modal" class="modal-container">
+    <div class="modal-content">
+      <button id="plans-modal-close" class="modal-close-btn">&times;</button>
+      <h3 id="plans-modal-title" style="text-align:center; margin-bottom:20px">Precios y planes</h3>
+      <div class="plans-grid">
+        <div class="plan-card">
+          <h4>Social</h4>
+          <p class="price">S/ 250,00</p>
+          <ul>
+            <li>✓ 10 fotos editadas</li>
+            <li>✓ Formato para redes</li>
+            <li>✓ Entrega en 48h</li>
+          </ul>
+        </div>
+        <div class="plan-card featured">
+          <h4>Catálogo</h4>
+          <p class="price">S/ 550,00</p>
+          <ul>
+            <li>✓ 30 fotos editadas</li>
+            <li>✓ Formato web</li>
+            <li>✓ Edición básica</li>
+          </ul>
+        </div>
+        <div class="plan-card">
+          <h4>Completo</h4>
+          <p class="price">S/ 800,00</p>
+          <ul>
+            <li>✓ 50+ fotos</li>
+            <li>✓ Edición creativa</li>
+            <li>✓ Prioridad alta</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="lightbox-modal" class="modal-container" style="background:rgba(0,0,0,0.9)">
+    <div style="position:relative; max-width:90vw; max-height:90vh;">
+      <button id="lightbox-close" class="modal-close-btn" style="color:#fff; top:-40px; right:0">&times;</button>
+      <img src="" id="lightbox-img" style="max-width:100%; max-height:90vh; border-radius:10px;">
+    </div>
+  </div>
+
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <strong style="font-family:'Abril Fatface'; font-size:1.5rem;">DulceFlash</strong>
+        <div style="opacity:0.7; font-size:0.9rem;">Fotografía para marcas dulces</div>
+      </div>
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#portafolio">Catálogo</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <div style="opacity:0.7; font-size:0.8rem;">
+        © <span id="yr"></span> todos los derechos reservados
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/51999999999" target="_blank" aria-label="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.886-.001 2.269.655 4.357 1.846 6.069l-1.29 4.723 4.793-1.261z"/></svg>
+  </a>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // CONFIGURACIÓN DE FIREBASE
+    const firebaseConfig = {
+        apiKey: "AIzaSyDrjhJy8Jf-I_3bosbKCT50EhH7tD-7Cbk",
+        authDomain: "dulceflash-4af5f.firebaseapp.com",
+        projectId: "dulceflash-4af5f",
+        storageBucket: "dulceflash-4af5f.firebasestorage.app",
+        messagingSenderId: "816973203337",
+        appId: "1:816973203337:web:7fff73e16635cfa4c5c358",
+        measurementId: "G-YX3P9DVFT1"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Lógica UI
+    document.getElementById('yr').textContent = new Date().getFullYear();
+    const hamb = document.getElementById('hamb');
+    const menu = document.getElementById('menu');
+    
+    hamb?.addEventListener('click', ()=> menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => menu.classList.remove('open'));
+    });
+
+    // Animaciones
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Formulario
+    const contactForm = document.querySelector('#contacto form');
+    const formStatus = document.getElementById('form-status');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = contactForm.querySelector('.submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+      setTimeout(() => {
+        contactForm.reset();
+        btn.textContent = 'Enviar mensaje';
+        btn.disabled = false;
+        formStatus.textContent = '¡Gracias! Mensaje enviado.';
+        setTimeout(() => formStatus.textContent = '', 4000);
+      }, 1500);
+    });
+
+    // Seguimiento
+    const steps = [...document.querySelectorAll('.step')];
+    const input = document.getElementById('code');
+    const checkBtn = document.getElementById('check');
+    const statusText = document.getElementById('statusText');
+
+    async function checkStatus() {
+        const code = (input.value || '').trim().toUpperCase();
+        if (!code) { statusText.textContent = 'Por favor escribe un código.'; return; }
+        
+        statusText.textContent = 'Buscando...';
+        checkBtn.disabled = true;
+        checkBtn.style.opacity = 0.7;
+
+        try {
+            const docSnap = await getDoc(doc(db, "pedidos", code));
+            steps.forEach(s => s.classList.remove('active'));
+            
+            if (docSnap.exists()) {
+                const level = docSnap.data().estado;
+                if(level > 0 && level <= 4) {
+                    for(let i=0; i < level; i++){ steps[i]?.classList.add('active'); }
+                    const labels = ['Pedido recibido','Sesión en proceso','Edición en curso','Entrega final'];
+                    statusText.textContent = `Estado actual: ${labels[level-1]}`;
+                }
+            } else {
+                statusText.textContent = 'Código no encontrado.';
+            }
+        } catch (e) {
+            console.error(e);
+            statusText.textContent = 'Error de conexión.';
+        } finally {
+            checkBtn.disabled = false;
+            checkBtn.style.opacity = 1;
+        }
+    }
+    checkBtn?.addEventListener('click', checkStatus);
+
+    // Modales
+    const modals = {
+      service: document.getElementById('service-modal'),
+      plans: document.getElementById('plans-modal'),
+      lightbox: document.getElementById('lightbox-modal')
+    };
+    
+    function openModal(id) { modals[id].classList.add('open'); }
+    function closeModal(id) { modals[id].classList.remove('open'); }
+
+    document.querySelectorAll('.modal-close-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.target.closest('.modal-container').classList.remove('open');
+      });
+    });
+
+    // Datos de Servicios
+    const serviceData = {
+      express: { title: "📷 Fotografía express", desc: "Paquete rápido para redes sociales. Incluye estilismo básico y entrega digital optimizada." },
+      edicion: { title: "🎨 Edición creativa", desc: "Retoque avanzado, fotomontajes y corrección de color profesional para campañas." }
+    };
+    
+    document.querySelectorAll('.card[data-service]').forEach(c => {
+      c.addEventListener('click', () => {
+        const data = serviceData[c.dataset.service];
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-description').textContent = data.desc;
+        openModal('service');
+      });
+    });
+
+    document.getElementById('view-plans-btn')?.addEventListener('click', () => openModal('plans'));
+
+    // Lightbox (Galería y BTS)
+    document.querySelectorAll('.tile, .bts-item').forEach(t => {
+      t.addEventListener('click', () => {
+        const img = t.querySelector('img');
+        if(img) {
+          document.getElementById('lightbox-img').src = img.src;
+          openModal('lightbox');
+        }
+      });
+    });
+
+    // Tecla Escape
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') Object.values(modals).forEach(m => m.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
